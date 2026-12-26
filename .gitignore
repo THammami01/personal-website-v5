@@ -1,0 +1,22 @@
+# Private planning notes and personal documents: never commit
+/BRIEF.md
+/CLAUDE.md
+/private/
+
+# Throwaway design prototypes (Step 1)
+/prototypes/
+
+# macOS
+.DS_Store
+
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test and audit output
+/test-results/
+/playwright-report/
+/.lighthouseci/

@@ -57,7 +57,7 @@ Changes from the prototype: the case study page title moves from 86% width to 84
 
 Rules:
 
-- Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.
+- Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`. Below 48rem, words of 16 letters or more in headings may break with a hyphen, for long German compounds.
 - Measure: body text at most 66ch (prose), summaries 46 to 52ch, hero lead 36ch below 48rem, 46ch below 64rem and columns 4 to 8 from there up.
 - No all caps, no tracked-out labels, no italics for emphasis.
 - German runs about 20 to 30 percent longer. Every heading and label is checked in DE at 390px before a step is done.
@@ -101,6 +101,7 @@ Touch targets: buttons and the copy control are at least 44px high.
 
 - **Links:** underlined, 1px, `--rule` colour, offset 0.22em. On hover the underline turns `--signal` and 2px. A link that leaves the site ends with a small arrow to the top right (0.6em, text colour, not underlined), and screen readers hear "external link". It opens in the same tab.
 - **Case study card:** the whole row is one link. Its visible part is "Read case study" below the summary, 600 weight with an `--ink` underline, so the row reads as clickable without hovering.
+- **Side projects:** the last card of Selected work, without a page of its own: a title, a short text and one link to builtby.tarekhammami.com, where the projects are shown.
 - **Portrait in the hero:** square, in colour, cut out, on `--backdrop`. The ground is the same light grey in both themes, because dark hair and a dark shirt disappear on a dark one. The trace and 13 earlier laps pass behind the head. The portrait sets the height of the masthead: 16.3% of the content width (214px from 1440px up), on phones 36% (127px at 393px).
 - **Ground:** on every page, small 1px crosses in `--mark` stand on `--paper`, scattered at random on a 48px grid, like the marks on a technical drawing. They scroll with the page and stay behind everything. Badges, logos and buttons stand on plain `--paper`, so that no cross runs through them: around badges and logos the crosses fade out (`clear-ground`). The tile (1152px) comes from a seeded script (`npm run crosses`) and serves as a CSS mask, so one file works in both themes. Text keeps AA contrast where it crosses a mark.
 - **Testimonial portraits:** 48px, square, in greyscale, so that the signal colour, the portrait in the hero and the certificate badges stay the only colour: what belongs to Tarek is in colour, other people and companies are in black and white.

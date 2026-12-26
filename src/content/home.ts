@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import type { Localized } from '@/i18n/locales';
+import type { Fact } from './placeholder';
 import apolloBadge from '@/images/badges/apollo-graph-developer.webp';
 import awsBadge from '@/images/badges/aws-developer.webp';
 import googleCloudBadge from '@/images/badges/google-cloud-engineer.webp';
@@ -79,12 +80,13 @@ export interface Collaboration {
   setup: string;
 }
 
-export interface SideProject {
-  name: string;
+/** The projects have a website of their own, so the card needs only a text and one link. */
+export interface SideProjects {
+  title: string;
   kind: string;
   what: string;
-  stack: readonly string[];
-  links: readonly { label: string; href: string }[];
+  /** The title also says "selling software", so the card has to say what was sold. */
+  sold: Fact;
 }
 
 export interface HomeContent {
@@ -97,7 +99,7 @@ export interface HomeContent {
     available: string;
   };
   workedWith: readonly Collaboration[];
-  sideProject: SideProject;
+  sideProjects: SideProjects;
   howIWork: readonly string[];
   experience: readonly ExperienceEntry[];
   testimonials: readonly Testimonial[];
@@ -230,14 +232,6 @@ const upwork = {
   badge: upworkBadge as StaticImageData,
 };
 
-const interline = {
-  name: 'Interline',
-  website: 'https://builtby.tarekhammami.com/interline',
-  stack: ['TypeScript', 'React', 'WXT', 'Supabase'],
-  store: 'https://chromewebstore.google.com/detail/interline/fonnmlgnmdaffddpeckmbfpcehhhhbpm',
-  source: 'https://github.com/THammami01/interline-captions',
-};
-
 export const home: Localized<HomeContent> = {
   en: {
     hero: {
@@ -253,16 +247,11 @@ export const home: Localized<HomeContent> = {
       { logos: logos.centralBank, setup: 'Central Bank of Morocco, via Berexia Digital' },
       { logos: logos.stationF, setup: 'MyUnisoft Predict, at Cegid Data Lab / Station F' },
     ],
-    sideProject: {
-      name: interline.name,
-      kind: 'Chrome extension',
-      what: "I'm learning German, so I built an extension that shows YouTube captions in up to five languages at once, one line per language. It is free and has been in the Chrome Web Store since 20.12.2026.",
-      stack: interline.stack,
-      links: [
-        { label: 'Website', href: interline.website },
-        { label: 'Chrome Web Store', href: interline.store },
-        { label: 'Source code', href: interline.source },
-      ],
+    sideProjects: {
+      title: 'Building side projects and selling software',
+      kind: 'Extensions for Chrome and VS Code',
+      what: "I build tools for problems that keep coming up in software I use often. I'm learning German, so one of them shows YouTube captions in several languages at once.",
+      sold: { placeholder: 'one sentence on the software I sold' },
     },
     howIWork: [
       'I document as I build: onboarding guides, migration notes, incident write-ups.',
@@ -288,6 +277,7 @@ export const home: Localized<HomeContent> = {
         org: 'Berexia Digital',
         what: 'Data collection, greenhouse gas measurement and CSR reporting for a sustainability platform built for the Central Bank of Morocco (Bank Al-Maghrib).',
         role: 'Software Engineer, freelance, remote',
+        caseStudy: 'sustainability-platform',
       },
       {
         period: '08/2023 to 10/2024',
@@ -367,16 +357,11 @@ export const home: Localized<HomeContent> = {
       { logos: logos.centralBank, setup: 'Marokkanische Zentralbank, über Berexia Digital' },
       { logos: logos.stationF, setup: 'MyUnisoft Predict, bei Cegid Data Lab / Station F' },
     ],
-    sideProject: {
-      name: interline.name,
-      kind: 'Chrome-Erweiterung',
-      what: 'Ich lerne Deutsch und habe deshalb eine Erweiterung entwickelt, die YouTube-Untertitel in bis zu fünf Sprachen gleichzeitig zeigt, eine Zeile pro Sprache. Sie ist kostenlos und seit dem 20.12.2026 im Chrome Web Store.',
-      stack: interline.stack,
-      links: [
-        { label: 'Website', href: interline.website },
-        { label: 'Chrome Web Store', href: interline.store },
-        { label: 'Quellcode', href: interline.source },
-      ],
+    sideProjects: {
+      title: 'Eigene Projekte entwickeln und Software verkaufen',
+      kind: 'Erweiterungen für Chrome und VS Code',
+      what: 'Ich entwickle Werkzeuge für Probleme, die mir in häufig genutzter Software immer wieder begegnen. Ich lerne Deutsch, deshalb zeigt eines davon YouTube-Untertitel in mehreren Sprachen gleichzeitig.',
+      sold: { placeholder: 'ein Satz zur verkauften Software' },
     },
     howIWork: [
       'Ich dokumentiere während der Entwicklung: Onboarding-Leitfäden, Migrationsnotizen, Störungsberichte.',
@@ -402,6 +387,7 @@ export const home: Localized<HomeContent> = {
         org: 'Berexia Digital',
         what: 'Datenerfassung, Messung von Treibhausgasen und CSR-Berichte für eine Nachhaltigkeitsplattform der marokkanischen Zentralbank (Bank Al-Maghrib).',
         role: 'Software Engineer, freiberuflich, remote',
+        caseStudy: 'sustainability-platform',
       },
       {
         period: '08/2023 bis 10/2024',

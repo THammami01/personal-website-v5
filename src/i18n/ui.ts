@@ -31,7 +31,7 @@ export interface Ui {
     back: string;
     minutes: (n: number) => string;
     tldr: string;
-    sideProject: string;
+    sideProjects: string;
   };
   experience: { caseStudy: string };
   testimonials: {
@@ -85,7 +85,7 @@ export const ui: Localized<Ui> = {
       back: 'Selected work',
       minutes: (n) => `${n} min read`,
       tldr: 'TL;DR',
-      sideProject: 'Side project',
+      sideProjects: 'Personal projects',
     },
     experience: { caseStudy: 'Case study' },
     testimonials: {
@@ -166,7 +166,7 @@ export const ui: Localized<Ui> = {
       back: 'Ausgewählte Projekte',
       minutes: (n) => `${n} Min. Lesezeit`,
       tldr: 'Kurzfassung',
-      sideProject: 'Eigenes Projekt',
+      sideProjects: 'Nebenprojekte',
     },
     experience: { caseStudy: 'Fallstudie' },
     testimonials: {

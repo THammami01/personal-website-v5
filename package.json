@@ -20,8 +20,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun",
-    "crosses": "node scripts/make-crosses.mjs",
-    "cv:placeholders": "node scripts/make-placeholder-cvs.mjs"
+    "crosses": "node scripts/make-crosses.mjs"
   },
   "dependencies": {
     "@mdx-js/mdx": "3.1.1",

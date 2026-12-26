@@ -21,7 +21,6 @@ Personal website of Tarek Hammami, full-stack software engineer in Berlin. A sta
 | `npm run test:e2e`                | Browser tests (Playwright) against `out/`: a smoke test and axe on every route in both themes, a third-party request check, an internal link check, behaviour tests. Build first |
 | `npm run lighthouse`              | Lighthouse CI on `out/`, mobile                                                                                                                                                  |
 | `npm run crosses`                 | Redraws the random crosses behind every page, `src/images/crosses.svg`                                                                                                           |
-| `npm run cv:placeholders`         | Rewrites the two placeholder CV PDFs in `public/cv/`                                                                                                                             |
 
 ## How it is built
 
@@ -31,7 +30,7 @@ Personal website of Tarek Hammami, full-stack software engineer in Berlin. A sta
   - Home page facts: `src/content/home.ts`. UI strings: `src/i18n/ui.ts`.
   - Case studies: `content/work/<slug>/en.mdx` and `de.mdx`, compiled at build time by one typed loader (`src/lib/case-studies.ts`) that validates the frontmatter with zod.
 - **Publishing rule.** A production build shows a case study only with `status: "published"` and `confidentialityReviewed: true`. Only Tarek sets the second one.
-- **Placeholders.** One mechanism: `{ placeholder: '…' }` in content files and `<Placeholder>` in components and MDX. Preview builds show a dashed box labelled "Placeholder". In a production build, rendering one throws, and a Playwright test scans the output for `Placeholder:`, `TODO` and `lorem`. The CV PDFs carry a placeholder flag in `src/content/cv.ts`.
+- **Placeholders.** One mechanism: `{ placeholder: '…' }` in content files and `<Placeholder>` in components and MDX. Preview builds show a dashed box labelled "Placeholder". In a production build, rendering one throws, and a Playwright test scans the output for `Placeholder:`, `TODO` and `lorem`. The CV buttons are disabled while `src/content/cv.ts` marks the PDFs as placeholders.
 - **In progress.** Sections listed in `src/content/in-progress.ts` show "In progress" instead of their content. While `work` is listed, production builds leave out the case study routes, which is why their files end in `.work.tsx` (see `next.config.ts`).
 - **Design.** Tokens and rules are in `docs/design.md`, implemented as CSS custom properties in `src/app/globals.css` and exposed to Tailwind through `@theme`.
 - **The trace.** `src/lib/trace.ts` simulates a made-up lap and draws its speed trace as SVG at build time. Decorative only.

@@ -216,6 +216,9 @@
   .btn-solid:hover {
     @apply border-signal bg-signal text-on-signal;
   }
+  .btn:disabled {
+    @apply cursor-not-allowed border-rule bg-paper text-ink-2;
+  }
 
   /* The trace: decorative, stroke stays thin however the SVG is stretched. */
   .trace {

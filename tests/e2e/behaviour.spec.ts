@@ -79,7 +79,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
     const top = page.getByRole('region', { name: 'Tarek Hammami' });
     await expect(top.getByText('contact@tarekhammami.com')).toBeVisible();
-    await expect(page.getByRole('button')).toHaveCount(0);
+    await expect(page.getByRole('button', { disabled: false })).toHaveCount(0);
     for (const quote of await page.locator('blockquote p').all())
       await expect(quote).toHaveCSS('-webkit-line-clamp', 'none');
   });

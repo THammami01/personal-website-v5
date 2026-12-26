@@ -1,6 +1,6 @@
 import { CvLink } from '@/components/cv-link';
+import { InProgress } from '@/components/in-progress';
 import { PageShell } from '@/components/page-shell';
-import { Placeholder } from '@/components/placeholder';
 import { cvFiles } from '@/content/cv';
 import type { Locale } from '@/i18n/locales';
 import { ui } from '@/i18n/ui';
@@ -15,17 +15,7 @@ export function CvView({ locale }: { locale: Locale }) {
       <div className="page-grid pt-hero">
         <h1 className="col-span-full text-display-2 font-semibold font-condensed">{t.title}</h1>
         <p className="col-span-full mt-7 max-w-[46ch] text-lead lg:col-[1/8]">{t.intro}</p>
-        {anyPlaceholder && (
-          <p className="col-span-full mt-4 text-ink-2">
-            <Placeholder
-              label={
-                locale === 'de'
-                  ? 'beide PDFs, ersetzt in Schritt 4'
-                  : 'both PDFs, replaced in Step 4'
-              }
-            />
-          </p>
-        )}
+        {anyPlaceholder && <InProgress locale={locale} className="col-span-full mt-4" />}
         <ul className="col-span-full mt-12 grid grid-cols-subgrid border-t border-ink">
           {order.map((cv) => (
             <li

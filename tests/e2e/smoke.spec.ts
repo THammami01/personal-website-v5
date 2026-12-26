@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { langOf, routes } from './routes';
 
 test('the sitemap lists every page in both languages', () => {
-  expect(routes.length).toBeGreaterThanOrEqual(10);
+  expect(routes.length).toBeGreaterThanOrEqual(6);
   expect(routes.filter((r) => langOf(r) === 'de')).toHaveLength(routes.length / 2);
 });
 

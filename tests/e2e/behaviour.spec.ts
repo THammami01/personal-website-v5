@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
+import { inProgress } from '../../src/content/in-progress';
 
 test.describe('theme', () => {
   test.use({ colorScheme: 'dark' });
@@ -54,6 +55,7 @@ test('copy address copies and announces', async ({ page, context }) => {
 test('a case study card opens its page, from the link and from the rest of the row', async ({
   page,
 }) => {
+  test.skip(inProgress.has('work'), 'Selected work is in progress');
   await page.goto('/');
   const card = page.locator('#work article').first();
   const title = await card.getByRole('heading').innerText();
@@ -223,7 +225,7 @@ test.describe('reduced motion', () => {
 
 test('placeholders are visibly labelled in preview builds', async ({ page }) => {
   test.skip(process.env.SITE_ENV === 'production', 'production builds contain no placeholders');
-  await page.goto('/');
+  await page.goto('/work/race-engineering-tools/');
   const marks = page.locator('[data-placeholder]');
   expect(await marks.count()).toBeGreaterThan(0);
   for (const text of await marks.allTextContents()) expect(text).toMatch(/^Placeholder/);

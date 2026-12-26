@@ -10,6 +10,7 @@ export interface Ui {
   copy: { label: string; done: string; announce: string };
   externalLink: string;
   hero: { portrait: string; cv: string; email: string };
+  inProgress: string;
   sections: {
     workedWith: string;
     work: string;
@@ -64,6 +65,7 @@ export const ui: Localized<Ui> = {
     copy: { label: 'Copy address', done: 'Copied', announce: 'Email address copied' },
     externalLink: 'external link',
     hero: { portrait: 'Portrait of Tarek Hammami', cv: 'Download CV', email: 'Email me' },
+    inProgress: 'In progress',
     sections: {
       workedWith: 'Worked with',
       work: 'Selected work',
@@ -145,6 +147,7 @@ export const ui: Localized<Ui> = {
       cv: 'Lebenslauf herunterladen',
       email: 'E-Mail schreiben',
     },
+    inProgress: 'In Arbeit',
     sections: {
       workedWith: 'Zusammengearbeitet mit',
       work: 'Ausgewählte Projekte',

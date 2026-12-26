@@ -1,7 +1,7 @@
 import { home } from '@/content/home';
 import { isPlaceholder, type Fact } from '@/content/placeholder';
 import { pathOf } from '@/i18n/locales';
-import { getCaseStudies } from '@/lib/case-studies';
+import { getCaseStudies, type CaseStudy } from '@/lib/case-studies';
 import { isProduction } from '@/lib/env';
 import { site } from '@/lib/site';
 
@@ -18,6 +18,8 @@ export async function GET() {
   const c = home.en;
   const studies = await getCaseStudies('en');
   const url = (path: string) => new URL(path, site.url).href;
+  const caseStudyLine = ({ frontmatter: { title, slug, summary } }: CaseStudy) =>
+    `- [${title}](${url(pathOf('en', { page: 'work', slug }))}): ${text(summary)}`;
   const lines = [
     `# ${site.name}`,
     '',
@@ -31,13 +33,7 @@ export async function GET() {
     `- [Startseite (Deutsch)](${url(pathOf('de', { page: 'home' }))})`,
     `- [CV](${url(pathOf('en', { page: 'cv' }))})`,
     '',
-    '## Case studies',
-    '',
-    ...studies.map(
-      (s) =>
-        `- [${s.frontmatter.title}](${url(pathOf('en', { page: 'work', slug: s.frontmatter.slug }))}): ${text(s.frontmatter.summary)}`,
-    ),
-    '',
+    ...(studies.length > 0 ? ['## Case studies', '', ...studies.map(caseStudyLine), ''] : []),
     '## Contact',
     '',
     `- Email: ${site.email}`,

@@ -8,11 +8,12 @@ import { Testimonials } from '@/components/home/testimonials';
 import { WorkedWith } from '@/components/home/worked-with';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd, personJsonLd } from '@/components/json-ld';
+import { inProgress } from '@/content/in-progress';
 import type { Locale } from '@/i18n/locales';
 import { getCaseStudies } from '@/lib/case-studies';
 
 export async function HomeView({ locale }: { locale: Locale }) {
-  const studies = await getCaseStudies(locale);
+  const studies = inProgress.has('work') ? [] : await getCaseStudies(locale);
   const linked = new Set(studies.map((study) => study.frontmatter.slug));
   return (
     <PageShell locale={locale} route={{ page: 'home' }}>

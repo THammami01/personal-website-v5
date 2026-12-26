@@ -114,8 +114,8 @@ export async function getCaseStudy(locale: Locale, slug: string): Promise<CaseSt
 
 /**
  * Static params for the case study routes. A static export cannot have a dynamic
- * route without pages, so a production build needs at least one published case study
- * (the launch rule in BRIEF.md: launch after Step 5).
+ * route without pages, so a production build with these routes needs at least one
+ * published case study. While `work` is in progress, next.config.ts leaves them out.
  */
 export async function caseStudyParams(locale: Locale): Promise<{ slug: string }[]> {
   const params = (await getCaseStudies(locale)).map((study) => ({ slug: study.frontmatter.slug }));

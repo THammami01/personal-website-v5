@@ -56,10 +56,8 @@ jobs:
           retention-days: 7
 
   production:
-    # Fails while any placeholder would reach a page or no case study is published.
-    # Run by hand until launch; on every push afterwards.
+    # The build that goes live. Fails while any placeholder would reach a page.
     name: Production build
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

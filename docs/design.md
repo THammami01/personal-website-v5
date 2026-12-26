@@ -109,6 +109,7 @@ Touch targets: buttons and the copy control are at least 44px high.
 - **Buttons:** square, 1.5px `--ink` border, 600 weight, 0 18px padding, min height 44px. Solid variant: `--ink` fill; hover fills `--signal` with `--on-signal` text. Outline variant: `--paper` fill; hover fills `--ink`.
 - **Focus:** 2px `--signal` outline, 3px offset, on every interactive element. A whole-card link shows the outline around the card (6px offset).
 - **Selection:** `--signal` background, `--on-signal` text.
+- **In progress:** a section or page without finished content says so in one line of `text-lead`, in `--ink-2`. No box, no icon.
 - **Placeholders:** dashed 1px border in the current text colour, the word "Placeholder" always visible. The only placeholder style.
 - **Theme and language controls:** in the header, right column, `--t-small`. The active language is 600 weight with a 2px `--signal` underline. The theme toggle is a small square that fills when dark is on, with `aria-pressed`.
 

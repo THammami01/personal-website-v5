@@ -1,5 +1,6 @@
 import { CaseCard } from '@/components/case-study/case-card';
 import { ExternalLink } from '@/components/external-link';
+import { InProgress } from '@/components/in-progress';
 import { Fact } from '@/components/placeholder';
 import { SectionHeading } from '@/components/section-heading';
 import { Trace } from '@/components/trace';
@@ -19,10 +20,16 @@ export function SelectedWork({
   return (
     <section id="work" className="page-grid mt-section" aria-labelledby="work-h">
       <SectionHeading id="work-h">{t.sections.work}</SectionHeading>
-      {studies.map((study) => (
-        <CaseCard key={study.frontmatter.slug} study={study} locale={locale} />
-      ))}
-      <SideProjects locale={locale} />
+      {studies.length === 0 ? (
+        <InProgress locale={locale} className="col-span-full pt-7 lg:col-[4/10]" />
+      ) : (
+        <>
+          {studies.map((study) => (
+            <CaseCard key={study.frontmatter.slug} study={study} locale={locale} />
+          ))}
+          <SideProjects locale={locale} />
+        </>
+      )}
     </section>
   );
 }

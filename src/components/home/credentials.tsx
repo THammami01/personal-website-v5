@@ -21,7 +21,7 @@ export function Credentials({ locale }: { locale: Locale }) {
         </div>
         <p className="col-span-full lg:col-[9/13]">{degree.proof}</p>
       </div>
-      <ul className="col-span-full mt-7 grid grid-cols-2 gap-x-gutter gap-y-9 lg:grid-cols-4">
+      <ul className="col-span-full mt-7 grid grid-cols-2 gap-x-gutter gap-y-9 md:grid-cols-3 lg:grid-cols-5">
         {certificates.map((item) => (
           <li key={item.name} className="relative">
             {/* clear-ground, because issuers do not allow patterns behind their badges. */}

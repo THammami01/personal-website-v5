@@ -155,7 +155,7 @@ test('every certificate shows its badge, which opens the same page as the link',
     .getByRole('region', { name: 'Education and credentials' })
     .getByRole('listitem')
     .filter({ has: page.getByRole('link', { name: /^Verify/ }) });
-  await expect(certificates).toHaveCount(4);
+  await expect(certificates).toHaveCount(5);
   for (const certificate of await certificates.all()) {
     const badge = certificate.locator('img');
     await badge.scrollIntoViewIfNeeded();

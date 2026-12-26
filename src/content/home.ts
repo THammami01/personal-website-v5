@@ -4,6 +4,7 @@ import apolloBadge from '@/images/badges/apollo-graph-developer.webp';
 import awsBadge from '@/images/badges/aws-developer.webp';
 import googleCloudBadge from '@/images/badges/google-cloud-engineer.webp';
 import mongoDbBadge from '@/images/badges/mongodb-developer.webp';
+import upworkBadge from '@/images/badges/upwork-top-rated-plus.svg';
 import bankAlMaghrib from '@/images/logos/bank-al-maghrib.webp';
 import berexia from '@/images/logos/berexia.webp';
 import cegidDataLab from '@/images/logos/cegid-data-lab.webp';
@@ -53,7 +54,7 @@ export interface Certificate {
   issued: string;
   /** Public verification page. */
   verifyUrl: string;
-  /** The issuer's own artwork, unaltered. */
+  /** The issuer's own artwork, unaltered. Only Upwork's is our own drawing (see docs/design.md). */
   badge: StaticImageData;
 }
 
@@ -222,6 +223,13 @@ const certificates: readonly Certificate[] = [
   },
 ];
 
+/** A status, not an exam: it stands last, and the public profile is its proof. */
+const upwork = {
+  issued: '01/2025',
+  verifyUrl: 'https://www.upwork.com/freelancers/~011cd3aa552968151f',
+  badge: upworkBadge as StaticImageData,
+};
+
 const interline = {
   name: 'Interline',
   website: 'https://builtby.tarekhammami.com/interline',
@@ -336,7 +344,7 @@ export const home: Localized<HomeContent> = {
       completed: '06/2024',
       proof: 'Certificate and ZAB statement on request',
     },
-    certificates,
+    certificates: [...certificates, { name: 'Upwork Top Rated Plus (top 3%)', ...upwork }],
     facts: {
       openTo: 'Full-time roles in Germany',
       available: 'Within a month',
@@ -450,7 +458,7 @@ export const home: Localized<HomeContent> = {
       completed: '06/2024',
       proof: 'Nachweis und ZAB-Zeugnisbewertung auf Anfrage',
     },
-    certificates,
+    certificates: [...certificates, { name: 'Upwork Top Rated Plus (Top 3 %)', ...upwork }],
     facts: {
       openTo: 'Festanstellung in Deutschland',
       available: 'Innerhalb eines Monats',

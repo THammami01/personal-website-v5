@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+prototypes
+public/cv
+test-results
+playwright-report
+.lighthouseci
+BRIEF.md
+CLAUDE.md
+package-lock.json

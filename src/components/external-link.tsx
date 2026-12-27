@@ -22,7 +22,7 @@ export function ExternalLink({ href, locale, className, children }: ExternalLink
           viewBox="0 0 10 10"
           fill="none"
           stroke="currentColor"
-          className="ml-[0.3em] inline size-[0.6em] stroke-[1.4] align-baseline in-[.btn]:stroke-2"
+          className="mr-[0.15em] ml-[0.3em] inline size-[0.6em] stroke-[1.4] align-baseline in-[.btn]:mr-0 in-[.btn]:stroke-2"
         >
           <path d="M1 9 9 1M2.5 1H9v6.5" />
         </svg>

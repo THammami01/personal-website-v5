@@ -99,7 +99,7 @@ Touch targets: buttons and the copy control are at least 44px high.
 
 ## Components (visual rules only)
 
-- **Links:** underlined, 1px, `--rule` colour, offset 0.22em. On hover the underline turns `--signal` and 2px. A link that leaves the site ends with a small arrow to the top right (0.6em, text colour, not underlined), and screen readers hear "external link". It opens in the same tab.
+- **Links:** underlined, 1px, `--rule` colour, offset 0.22em. On hover the underline turns `--signal` and 2px. A link that leaves the site ends with a small arrow to the top right (0.6em, text colour, not underlined, with a little extra space after it so that it belongs to the link and not to the next word), and screen readers hear "external link". It opens in the same tab.
 - **Case study card:** the whole row is one link. Its visible part is "Read case study" below the summary, 600 weight with an `--ink` underline, so the row reads as clickable without hovering.
 - **Side projects:** the last card of Selected work, without a page of its own: a title, a short text and one link to builtby.tarekhammami.com, where the projects are shown.
 - **Portrait in the hero:** square, in colour, cut out, on `--backdrop`. The ground is the same light grey in both themes, because dark hair and a dark shirt disappear on a dark one. The trace and 13 earlier laps pass behind the head. The portrait sets the height of the masthead: 16.3% of the content width (214px from 1440px up), on phones 36% (127px at 393px).

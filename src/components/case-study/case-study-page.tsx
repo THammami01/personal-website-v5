@@ -7,7 +7,7 @@ import { ui } from '@/i18n/ui';
 import type { CaseStudy } from '@/lib/case-studies';
 import { renderMdx } from '@/lib/mdx';
 import { FactList } from './fact-list';
-import { mdxComponents } from './mdx-components';
+import { mdxComponents } from '@/components/mdx-components';
 import { transitionNames } from './trace-range';
 
 export async function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Locale }) {

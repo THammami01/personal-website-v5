@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
-import { mdxComponents } from '@/components/case-study/mdx-components';
+import { mdxComponents } from '@/components/mdx-components';
 import { renderMdx } from '@/lib/mdx';
 
 test('links in a case study show the arrow only if they leave the site', async () => {

@@ -3,7 +3,8 @@ import { inProgress } from './src/content/in-progress';
 import { isProduction } from './src/lib/env';
 
 // The case study routes end in `.work.tsx`. A static export cannot have a dynamic route without
-// pages, so a production build leaves these routes out while no case study is public.
+// pages, so a production build leaves these routes out while no case study is public. Next.js loads
+// the font early only on routes called `page.tsx`: rename these once the case studies are public.
 const caseStudyRoutes = isProduction && inProgress.has('work') ? [] : ['work.tsx'];
 
 const nextConfig: NextConfig = {

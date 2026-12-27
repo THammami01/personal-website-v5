@@ -3,6 +3,18 @@
 /* Design tokens from docs/design.md (direction A, Precision).
    Components use these through Tailwind utilities, never raw values. */
 
+/* Until the font arrives, next/font shows Arial at the same width. Android and Linux have no Arial:
+   there, Roboto and Liberation Sans take its place. They are as wide as Arial, so the values are the
+   same, and the text stays where it is when the font arrives. */
+@font-face {
+  font-family: 'No Arial';
+  src: local('Roboto'), local('Roboto-Regular'), local('Liberation Sans');
+  ascent-override: 93.97%;
+  descent-override: 24.22%;
+  line-gap-override: 0%;
+  size-adjust: 103.22%;
+}
+
 @theme {
   --color-*: initial;
   --color-paper: var(--paper);
@@ -15,7 +27,7 @@
   --color-backdrop: var(--backdrop);
 
   --font-*: initial;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), 'No Arial', ui-sans-serif, system-ui, sans-serif;
 
   --text-*: initial;
   --text-small: 0.8125rem;

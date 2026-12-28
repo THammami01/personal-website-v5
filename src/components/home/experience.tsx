@@ -4,7 +4,7 @@ import { home } from '@/content/home';
 import { pathOf, type Locale } from '@/i18n/locales';
 import { ui } from '@/i18n/ui';
 
-/** A table on the page grid: dates on the label columns, employer on the content columns, role on the action columns. */
+/** The jobs of the CV as a table on the page grid: dates and place, then the work, then the role. */
 export function Experience({
   locale,
   linkedCaseStudies,
@@ -22,11 +22,13 @@ export function Experience({
             key={i}
             className="col-span-full grid grid-cols-subgrid gap-y-2 border-b border-rule pt-4.5 pb-5.5 lg:items-baseline"
           >
-            <p className="col-span-full lg:col-[1/4]">{entry.period}</p>
-            <div className="col-span-full lg:col-[4/9]">
-              <h3 className="text-lead font-semibold tracking-[-0.012em]">{entry.org}</h3>
-              <p className="mt-1.5 max-w-[52ch] text-ink-2">{entry.what}</p>
+            <div className="col-span-full lg:col-[1/4] lg:row-span-2">
+              <p>{entry.period}</p>
+              {entry.place && <p className="text-small text-ink-2">{entry.place}</p>}
             </div>
+            <h3 className="col-span-full text-lead font-semibold tracking-[-0.012em] lg:col-[4/9]">
+              {entry.org}
+            </h3>
             <div className="col-span-full grid content-start justify-items-start gap-1 lg:col-[9/13]">
               <p>{entry.role}</p>
               {entry.caseStudy && linkedCaseStudies.has(entry.caseStudy) && (
@@ -38,6 +40,24 @@ export function Experience({
                 </Link>
               )}
             </div>
+            {entry.what && (
+              <div className="col-span-full max-w-[76ch] lg:col-[4/13]">
+                <p>{entry.what}</p>
+                {entry.bullets && (
+                  <ul className="mt-2 grid gap-1.5 text-ink-2">
+                    {entry.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="relative pl-5 before:absolute before:left-0 before:content-['+'/'']"
+                      >
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {entry.stack && <p className="mt-2.5 text-small text-ink-2">{entry.stack}</p>}
+              </div>
+            )}
             {entry.clients && (
               <ul className="col-span-full mt-3 grid grid-cols-subgrid gap-y-4">
                 {entry.clients.map((client) => (
@@ -48,9 +68,9 @@ export function Experience({
                     <p className="col-span-full text-small text-ink-2 lg:col-[1/4]">
                       {client.period}
                     </p>
-                    <div className="col-span-full lg:col-[4/9]">
+                    <div className="col-span-full max-w-[76ch] lg:col-[4/13]">
                       <h4 className="font-semibold">{client.name}</h4>
-                      <p className="mt-0.5 max-w-[52ch] text-ink-2">{client.what}</p>
+                      <p className="mt-0.5 text-ink-2">{client.what}</p>
                     </div>
                   </li>
                 ))}

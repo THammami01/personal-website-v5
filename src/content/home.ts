@@ -34,9 +34,13 @@ export interface Client {
 
 export interface ExperienceEntry {
   period: string;
+  place?: string;
   org: string;
-  what: string;
   role: string;
+  what?: string;
+  bullets?: readonly string[];
+  /** Technologies, the same in both languages. */
+  stack?: string;
   /** Slug of the case study about this role, if there is one. */
   caseStudy?: string;
   clients?: readonly Client[];
@@ -225,6 +229,20 @@ const certificates: readonly Certificate[] = [
   },
 ];
 
+const stack = {
+  toyota:
+    'TypeScript, Angular, React, Nx, Plotly.js, Python, Oracle, AWS (Lambda, EKS, CDK), Docker, Cypress',
+  elevate:
+    'TypeScript, React, Next.js, Node.js, Python, FastAPI, MySQL, ClickHouse, GraphQL, AWS, Docker',
+  jpme: 'TypeScript, React, Next.js, Node.js, Prisma, PostgreSQL, Python, Docker, GitHub Actions',
+  berexia: 'TypeScript, Angular, Python, Django REST, MongoDB, Docker, Azure',
+  emersio:
+    'TypeScript, Angular, Python, Django REST, PostgreSQL, Redis, Celery, Docker, AWS, Stripe',
+  wecraft:
+    'Java (Quarkus), TypeScript, React, Angular, PostgreSQL, Kubernetes, GitLab CI, Google Cloud',
+  hortensia: 'TypeScript, React, Node.js, Python, Django REST, MongoDB, Neo4j, Electron',
+};
+
 /** A status, not an exam: it stands last, and the public profile is its proof. */
 const upwork = {
   issued: '01/2025',
@@ -261,70 +279,118 @@ export const home: Localized<HomeContent> = {
     experience: [
       {
         period: '01/2026 to present',
-        org: 'Reventador GmbH, placed at Toyota Racing, Cologne',
-        what: 'Setup and simulation tools for the race engineers.',
-        role: 'Software Engineer, hybrid',
+        place: 'Hybrid, Germany',
+        org: 'Reventador GmbH, placed at Toyota Racing',
+        role: 'Software Engineer',
+        what: 'Web platform where race engineers configure setups and run simulations.',
+        bullets: [
+          'Built the laptime KPI feature end to end: export from the Python models, aggregation on AWS, linked tables and plots (scatter matrix, parallel coordinates).',
+          'Built the export of simulation results to a telemetry file format: a command-line converter, published as an internal package, that runs for every simulation task.',
+          "Linked setups to the team's run data and rebuilt setup selection for scale: a paginated, sortable API, a guided picker, PDF reports attached to each run.",
+          'Modernized the setup editor and data visualizer: dual Y-axes, multi-channel plots with saved settings, setup comparison, virtual scrolling that ended UI freezes.',
+          'Traced an export failure across API Gateway and Lambda, extended the end-to-end tests, rolled out releases to dev and QA, wrote the documentation.',
+        ],
+        stack: stack.toyota,
         caseStudy: 'race-engineering-tools',
       },
       {
+        period: '08/2025 to 02/2026',
+        place: 'Remote, US',
+        org: 'Elevate A/B Testing',
+        role: 'Software Engineer',
+        what: 'Shopify app that lets merchants run A/B tests.',
+        bullets: [
+          'Built a ClickHouse ingestion pipeline (events, orders, line items) with schema validation and batch inserts, and a dashboard for product analytics.',
+          'Reworked billing: trials, promo codes, plan upgrades and downgrades.',
+          'Added a pause function and theme duplication, so that experiments survive an app reinstall, and a preview bar that shows the live variants.',
+        ],
+        stack: stack.elevate,
+      },
+      {
         period: '12/2024 to 07/2025',
+        place: 'Remote, France',
         org: 'JPME (Eco Smart Invest)',
-        what: 'Automated contract flows, recurring data checks and integrations with grid operators for a French renewable electricity provider.',
-        role: 'Software Engineer, remote',
+        role: 'Software Engineer',
+        what: 'Platform of a French renewable electricity provider.',
+        bullets: [
+          'Automated B2B and B2C contract flows: quotations, payments, scheduling.',
+          'Integrated REST and SOAP APIs (Enedis, DocuSign, Pennylane, Creditsafe) and the SFTP data exchange with three grid operators.',
+          'Set up recurring data checks with database updates and Slack alerts.',
+          'Built partner APIs and OCR-based document tools, improved caching.',
+        ],
+        stack: stack.jpme,
       },
       {
         period: '11/2024 to 12/2024',
-        org: 'Berexia Digital',
-        what: 'Data collection, greenhouse gas measurement and CSR reporting for a sustainability platform built for the Central Bank of Morocco (Bank Al-Maghrib).',
-        role: 'Software Engineer, remote',
+        place: 'Remote, France',
+        org: 'Berexia Digital, for the Central Bank of Morocco',
+        role: 'Software Engineer',
+        what: "Platform that monitors the bank's environmental impact.",
+        bullets: [
+          'Joined the team to help meet a tight deadline after project delays.',
+          'Built modules for data collection and greenhouse gas measurement, and customizable CSR reports aligned with GRI and CSRD.',
+        ],
+        stack: stack.berexia,
         caseStudy: 'sustainability-platform',
       },
       {
         period: '08/2023 to 10/2024',
-        org: 'Emersio (now MyUnisoft Predict), Station F, Paris',
-        what: 'Forecasting software for accountants and business leaders: accounting data import, KPI dashboards, usage-based billing. Acquired by MyUnisoft in 2024.',
-        role: 'Founding engineer, on site',
+        place: 'On site, France',
+        org: 'Emersio (now MyUnisoft Predict), Station F',
+        role: 'Founding Engineer',
+        what: 'Forecasting software for accountants, acquired by MyUnisoft in 2024.',
+        bullets: [
+          'Built the import, mapping and storage of French accounting files (FEC).',
+          'Built KPI dashboards, simulations and forecasts with custom AI models.',
+          'Led the AWS migration, scripted manual steps: better uptime, lower latency.',
+          'Integrated usage-based billing (Stripe), including free and trial plans.',
+          'Set up the onboarding process and wrote the internal documentation.',
+        ],
+        stack: stack.emersio,
         caseStudy: 'founding-engineer',
       },
       {
-        period: '02/2023 to 02/2026',
-        org: 'Freelance',
-        what: 'Selected clients, all remote.',
-        role: 'Top Rated Plus on Upwork (top 3%)',
+        period: '05/2022 to 09/2024',
+        org: 'Freelance, earlier clients (remote)',
+        role: 'Upwork Top Rated Plus (top 3%)',
         clients: [
-          {
-            period: '08/2025 to 02/2026',
-            name: 'Elevate A/B Testing, US',
-            what: 'Billing flows, a ClickHouse ingestion pipeline and a product analytics dashboard for a Shopify A/B testing app.',
-          },
           {
             period: '08/2024 to 09/2024',
             name: 'Nexaura Technologies, Canada',
-            what: 'An LLM-based tutor for a student platform, with file uploads and video transcripts as context.',
+            what: 'LLM-based tutor for a student platform, with file uploads and video transcripts as context.',
           },
           {
             period: '06/2023 to 05/2024',
             name: 'Microverse, US',
-            what: 'Code reviewer: more than 150,000 lines of code reviewed, 50+ developers mentored.',
+            what: 'Code reviewer: 150,000+ lines reviewed, 50+ developers mentored.',
           },
           {
             period: '02/2023 to 06/2023',
             name: 'Bookme, Sweden',
             what: 'Sole developer of a booking platform for content creators: 1,000+ bookings within a month.',
           },
+          {
+            period: '05/2022 to 06/2022',
+            name: 'ShopiApps OÜ, Estonia',
+            what: 'Chrome extension developer: mainly PriceHero, which lets shoppers buy dropshipped products from the original seller, about 20% cheaper.',
+          },
         ],
       },
       {
         period: '11/2022 to 03/2023',
+        place: 'On site',
         org: 'Wecraft',
-        what: 'Features and APIs for three projects with 10+ microservices, and a migration from Angular to React.',
-        role: 'Full-stack developer, on site',
+        role: 'Full-Stack Developer',
+        what: 'Features and APIs for three projects (10+ microservices), Angular to React migration, messaging with Kafka, schema migration scripts, TDD with 80%+ coverage.',
+        stack: stack.wecraft,
       },
       {
         period: '08/2021 to 10/2022',
+        place: 'Hybrid',
         org: 'Hortensia',
-        what: 'Tools for invoicing, project planning and document analysis, plus server administration and mentoring interns.',
-        role: 'Software developer, hybrid',
+        role: 'Software Developer',
+        what: 'Tools for invoicing, project planning and document analysis, including a desktop app that maps medical data as a graph, plus server administration and mentoring interns.',
+        stack: stack.hortensia,
       },
     ],
     testimonials,
@@ -371,70 +437,118 @@ export const home: Localized<HomeContent> = {
     experience: [
       {
         period: 'seit 01/2026',
-        org: 'Reventador GmbH, eingesetzt bei Toyota Racing, Köln',
-        what: 'Setup- und Simulationstools für die Renningenieure.',
-        role: 'Software Engineer, hybrid',
+        place: 'Hybrid, Deutschland',
+        org: 'Reventador GmbH, eingesetzt bei Toyota Racing',
+        role: 'Software Engineer',
+        what: 'Webplattform, mit der Renningenieure Setups erstellen und Simulationen starten.',
+        bullets: [
+          'Rundenzeit-KPIs vom Python-Modell bis zur Oberfläche entwickelt: Export, Aggregation auf AWS, verknüpfte Tabellen und Diagramme (z. B. Scatter-Matrix).',
+          'Export der Simulationsergebnisse in ein Telemetrie-Dateiformat entwickelt: ein Kommandozeilen-Konverter, der als internes Paket bei jeder Simulation läuft.',
+          'Setups mit den Fahrdaten des Teams verknüpft und die Setup-Auswahl für große Datenmengen neu entwickelt: paginierte API, geführte Auswahl, PDF-Berichte.',
+          'Setup-Editor und Datenvisualisierung modernisiert: zwei Y-Achsen, Mehrkanal-Diagramme, Setup-Vergleich, virtuelles Scrollen gegen das Einfrieren der UI.',
+          'Ursache eines Exportfehlers in API Gateway und Lambda gefunden, End-to-End-Tests erweitert, Releases in Dev und QA ausgerollt, Dokumentation geschrieben.',
+        ],
+        stack: stack.toyota,
         caseStudy: 'race-engineering-tools',
       },
       {
+        period: '08/2025 bis 02/2026',
+        place: 'Remote, USA',
+        org: 'Elevate A/B Testing',
+        role: 'Software Engineer',
+        what: 'Shopify-App, mit der Händler A/B-Tests durchführen.',
+        bullets: [
+          'ClickHouse-Datenpipeline (Events, Bestellungen) mit Schemavalidierung und Batch-Inserts entwickelt, dazu ein Dashboard für Produktanalysen.',
+          'Abrechnung überarbeitet: Testphasen, Rabattcodes, Tarifwechsel.',
+          'Pausenfunktion und Theme-Duplizierung ergänzt, damit Experimente eine Neuinstallation überstehen, dazu eine Vorschau der aktiven Varianten.',
+        ],
+        stack: stack.elevate,
+      },
+      {
         period: '12/2024 bis 07/2025',
+        place: 'Remote, Frankreich',
         org: 'JPME (Eco Smart Invest)',
-        what: 'Automatisierte Vertragsabläufe, regelmäßige Datenprüfungen und Schnittstellen zu Netzbetreibern für einen französischen Ökostromanbieter.',
-        role: 'Software Engineer, remote',
+        role: 'Software Engineer',
+        what: 'Plattform eines französischen Ökostromanbieters.',
+        bullets: [
+          'Vertragsabläufe (B2B, B2C) automatisiert: Angebote, Zahlungen, Termine.',
+          'REST- und SOAP-Schnittstellen (Enedis, DocuSign, Pennylane, Creditsafe) und den SFTP-Datenaustausch mit drei Netzbetreibern angebunden.',
+          'Regelmäßige Datenprüfungen mit DB-Updates und Slack-Alarmen eingerichtet.',
+          'Partner-APIs und OCR-Dokumententools entwickelt, Caching verbessert.',
+        ],
+        stack: stack.jpme,
       },
       {
         period: '11/2024 bis 12/2024',
-        org: 'Berexia Digital',
-        what: 'Datenerfassung, Messung von Treibhausgasen und CSR-Berichte für eine Nachhaltigkeitsplattform der marokkanischen Zentralbank (Bank Al-Maghrib).',
-        role: 'Software Engineer, remote',
+        place: 'Remote, Frankreich',
+        org: 'Berexia Digital, für die marokkanische Zentralbank',
+        role: 'Software Engineer',
+        what: 'Plattform, mit der die Bank ihre Umweltauswirkungen überwacht.',
+        bullets: [
+          'Das Team verstärkt, um nach Verzögerungen einen engen Termin zu halten.',
+          'Module für Datenerfassung und Messung von Treibhausgasen entwickelt, dazu anpassbare CSR-Berichte nach GRI und CSRD.',
+        ],
+        stack: stack.berexia,
         caseStudy: 'sustainability-platform',
       },
       {
         period: '08/2023 bis 10/2024',
-        org: 'Emersio (heute MyUnisoft Predict), Station F, Paris',
-        what: 'Prognosesoftware für Buchhaltung und Geschäftsführung: Import von Buchhaltungsdaten, KPI-Dashboards, nutzungsbasierte Abrechnung. 2024 von MyUnisoft übernommen.',
-        role: 'Founding Engineer, vor Ort',
+        place: 'Vor Ort, Frankreich',
+        org: 'Emersio (heute MyUnisoft Predict), Station F',
+        role: 'Founding Engineer',
+        what: 'Prognosesoftware für die Buchhaltung, 2024 von MyUnisoft übernommen.',
+        bullets: [
+          'Import und Zuordnung französischer Buchhaltungsdateien (FEC) entwickelt.',
+          'KPI-Dashboards, Simulationen und Prognosen mit eigenen KI-Modellen entwickelt.',
+          'AWS-Migration geleitet und automatisiert: höhere Verfügbarkeit, geringere Latenz.',
+          'Nutzungsbasierte Abrechnung (Stripe) mit Gratistarif und Testphase integriert.',
+          'Onboarding-Prozess aufgebaut, interne Dokumentation geschrieben.',
+        ],
+        stack: stack.emersio,
         caseStudy: 'founding-engineer',
       },
       {
-        period: '02/2023 bis 02/2026',
-        org: 'Freiberuflich',
-        what: 'Ausgewählte Kunden, alle remote.',
-        role: 'Top Rated Plus auf Upwork (Top 3 %)',
+        period: '05/2022 bis 09/2024',
+        org: 'Freiberuflich, frühere Kunden (remote)',
+        role: 'Upwork Top Rated Plus (Top 3 %)',
         clients: [
-          {
-            period: '08/2025 bis 02/2026',
-            name: 'Elevate A/B Testing, USA',
-            what: 'Abrechnung, eine ClickHouse-Datenpipeline und ein Dashboard für Produktanalysen in einer Shopify-App für A/B-Tests.',
-          },
           {
             period: '08/2024 bis 09/2024',
             name: 'Nexaura Technologies, Kanada',
-            what: 'Ein LLM-basierter Tutor für eine Studierendenplattform, mit Datei-Uploads und Videotranskripten als Kontext.',
+            what: 'LLM-basierter Tutor für eine Studierendenplattform, mit Datei-Uploads und Videotranskripten als Kontext.',
           },
           {
             period: '06/2023 bis 05/2024',
             name: 'Microverse, USA',
-            what: 'Code-Reviewer: mehr als 150.000 Zeilen Code geprüft, 50+ Entwickler als Mentor begleitet.',
+            what: 'Code-Reviewer: 150.000+ Zeilen geprüft, Mentor für 50+ Entwickler.',
           },
           {
             period: '02/2023 bis 06/2023',
             name: 'Bookme, Schweden',
             what: 'Alleiniger Entwickler einer Buchungsplattform für Content Creator: 1.000+ Buchungen innerhalb eines Monats.',
           },
+          {
+            period: '05/2022 bis 06/2022',
+            name: 'ShopiApps OÜ, Estland',
+            what: 'Entwickler von Chrome-Erweiterungen, vor allem PriceHero: Kunden kaufen Dropshipping-Produkte rund 20 % günstiger beim Originalhändler.',
+          },
         ],
       },
       {
         period: '11/2022 bis 03/2023',
+        place: 'Vor Ort',
         org: 'Wecraft',
-        what: 'Funktionen und APIs für drei Projekte mit 10+ Microservices, dazu eine Migration von Angular zu React.',
-        role: 'Full-Stack-Entwickler, vor Ort',
+        role: 'Full-Stack-Entwickler',
+        what: 'Features und APIs für drei Projekte (10+ Microservices), Umstieg von Angular auf React, Messaging mit Kafka, Schemamigrationen, TDD mit mindestens 80 % Abdeckung.',
+        stack: stack.wecraft,
       },
       {
         period: '08/2021 bis 10/2022',
+        place: 'Hybrid',
         org: 'Hortensia',
-        what: 'Werkzeuge für Rechnungen, Projektplanung und Dokumentenanalyse, dazu Serveradministration und die Betreuung von Praktikanten.',
-        role: 'Softwareentwickler, hybrid',
+        role: 'Softwareentwickler',
+        what: 'Tools für Rechnungen, Projektplanung und Dokumentenanalyse (Desktop-App, die medizinische Daten als Graph zeigt), Serveradministration, Betreuung von Praktikanten.',
+        stack: stack.hortensia,
       },
     ],
     testimonials,

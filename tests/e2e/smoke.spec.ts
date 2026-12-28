@@ -29,10 +29,7 @@ test('unknown addresses get the bilingual 404 page with status 404', async ({ pa
   await expect(page.getByRole('heading', { name: 'Seite nicht gefunden' })).toBeVisible();
 });
 
-test('the CV buttons are disabled and no PDF is online until the CVs are ready', async ({
-  page,
-  request,
-}) => {
+test('the CV links lead to the two PDFs', async ({ page, request }) => {
   for (const [route, count] of [
     ['/', 3],
     ['/de/', 3],
@@ -40,13 +37,14 @@ test('the CV buttons are disabled and no PDF is online until the CVs are ready',
     ['/de/cv/', 2],
   ] as const) {
     await page.goto(route);
-    const buttons = page.getByRole('button', { name: /CV|Lebenslauf/ });
-    await expect(buttons).toHaveCount(count);
-    for (const button of await buttons.all()) await expect(button).toBeDisabled();
-    await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
+    await expect(page.locator('a[href$=".pdf"]')).toHaveCount(count);
+    await expect(page.getByRole('button', { name: /CV|Lebenslauf/ })).toHaveCount(0);
   }
-  for (const file of ['/cv/tarek-hammami-cv-en.pdf', '/cv/tarek-hammami-lebenslauf-de.pdf'])
-    expect((await request.get(file)).status()).toBe(404);
+  for (const file of ['/cv/tarek-hammami-cv-en.pdf', '/cv/tarek-hammami-lebenslauf-de.pdf']) {
+    const response = await request.get(file);
+    expect(response.status(), file).toBe(200);
+    expect(response.headers()['content-type'], file).toBe('application/pdf');
+  }
 });
 
 test('metadata files exist', async ({ request }) => {

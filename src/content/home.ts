@@ -331,7 +331,6 @@ export const home: Localized<HomeContent> = {
           'Built modules for data collection and greenhouse gas measurement, and customizable CSR reports aligned with GRI and CSRD.',
         ],
         stack: stack.berexia,
-        caseStudy: 'sustainability-platform',
       },
       {
         period: '08/2023 to 10/2024',
@@ -489,7 +488,6 @@ export const home: Localized<HomeContent> = {
           'Module für Datenerfassung und Messung von Treibhausgasen entwickelt, dazu anpassbare CSR-Berichte nach GRI und CSRD.',
         ],
         stack: stack.berexia,
-        caseStudy: 'sustainability-platform',
       },
       {
         period: '08/2023 bis 10/2024',

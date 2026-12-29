@@ -2,7 +2,7 @@
 
 Picked by Tarek on 24.12.2026 from the Step 1 prototypes; this file was approved by him the same day. This file is the source of truth for the design tokens. In Step 2 they become CSS custom properties in the global stylesheet and are mapped into Tailwind's `@theme`, so components use the tokens and never raw values.
 
-The idea: a strict Swiss grid, pure black and white, and one signal colour. Calm and exact. The signal colour appears only in the trace, on focus and on hover. Boldness goes into one place, the condensed display type of the name; everything around it stays quiet.
+The idea: a strict Swiss grid, pure black and white, and one signal colour. Calm and exact. The signal colour appears only in the trace, in one path of each diagram, on focus and on hover. Boldness goes into one place, the condensed display type of the name; everything around it stays quiet.
 
 ## Colour
 
@@ -102,6 +102,8 @@ Touch targets: buttons and the copy control are at least 44px high.
 
 - **Links:** underlined, 1px, `--rule` colour, offset 0.22em. On hover the underline turns `--signal` and 2px. A link that leaves the site ends with a small arrow to the top right (0.6em, text colour, not underlined, with a little extra space after it so that it belongs to the link and not to the next word), and screen readers hear "external link". It opens in the same tab.
 - **Case study card:** the whole row is one link. Its visible part is "Read case study" below the summary, 600 weight with an `--ink` underline, so the row reads as clickable without hovering.
+- **Photos in case studies:** as wide as the text, in black and white, with place and date below in `--t-small`. No people who can be recognised, no screens.
+- **Diagrams in case studies:** inline SVG as wide as the text, on plain `--paper` (`clear-ground`). Boxes with a 1px `--ink` border, the name in 600 weight, the technology below in `--ink-2`. One path through the system is drawn in `--signal` (2px), all other lines in `--ink` (1px). A dashed frame in `--ink-2` groups boxes that belong together. Below 48rem a second drawing in one column takes its place, so that the text stays readable.
 - **Side projects:** the last card of Selected work, without a page of its own: a title, a short text and one link to builtby.tarekhammami.com, where the projects are shown.
 - **Portrait in the hero:** square, in colour, cut out, on `--backdrop`. The ground is the same light grey in both themes, because dark hair and a dark shirt disappear on a dark one. The trace and 13 earlier laps pass behind the head. The portrait sets the height of the masthead: 16.3% of the content width (214px from 1440px up), on phones 36% (127px at 393px).
 - **Ground:** on every page, small 1px crosses in `--mark` stand on `--paper`, scattered at random on a 48px grid, like the marks on a technical drawing. They scroll with the page and stay behind everything. Badges, logos and buttons stand on plain `--paper`, so that no cross runs through them: around badges and logos the crosses fade out (`clear-ground`). The tile (1152px) comes from a seeded script (`npm run crosses`) and serves as a CSS mask, so one file works in both themes. Text keeps AA contrast where it crosses a mark.

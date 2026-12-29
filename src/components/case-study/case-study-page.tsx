@@ -1,3 +1,4 @@
+import type { MDXComponents } from 'mdx/types';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { Fact } from '@/components/placeholder';
@@ -7,14 +8,22 @@ import { ui } from '@/i18n/ui';
 import type { CaseStudy } from '@/lib/case-studies';
 import { renderMdx } from '@/lib/mdx';
 import { FactList } from './fact-list';
+import { ForecastDiagram } from './forecast-diagram';
 import { mdxComponents } from '@/components/mdx-components';
+import { Photo } from './photo';
 import { transitionNames } from './trace-range';
+
+const caseStudyComponents = (locale: Locale): MDXComponents => ({
+  ...mdxComponents(locale),
+  ForecastDiagram: () => <ForecastDiagram locale={locale} />,
+  Photo,
+});
 
 export async function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Locale }) {
   const fm = study.frontmatter;
   const t = ui[locale].caseStudy;
   const names = transitionNames(fm.slug);
-  const body = await renderMdx(study.body, mdxComponents(locale));
+  const body = await renderMdx(study.body, caseStudyComponents(locale));
   const meta = [
     { key: 'setup', label: t.setup, value: <Fact value={fm.setup} />, span: 'lg:col-[1/4]' },
     { key: 'role', label: t.role, value: <Fact value={fm.role} />, span: 'lg:col-[4/6]' },

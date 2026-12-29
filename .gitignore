@@ -3,6 +3,9 @@
 /CLAUDE.md
 /private/
 
+# The CVs are served from Vercel Blob (see vercel.json)
+/public/cv/
+
 # Throwaway design prototypes (Step 1)
 /prototypes/
 
@@ -20,3 +23,5 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /.lighthouseci/
+.vercel
+.env*

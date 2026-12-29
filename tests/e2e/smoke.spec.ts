@@ -47,6 +47,14 @@ test('the CV links lead to the two PDFs', async ({ page, request }) => {
   }
 });
 
+test('/resume leads to the English CV', async ({ request }) => {
+  for (const address of ['/resume', '/resume/']) {
+    const response = await request.get(address, { maxRedirects: 0 });
+    expect(response.status(), address).toBe(307);
+    expect(response.headers()['location'], address).toBe('/cv/tarek-hammami-cv-en.pdf');
+  }
+});
+
 test('metadata files exist', async ({ request }) => {
   for (const file of [
     '/robots.txt',

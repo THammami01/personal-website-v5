@@ -1,12 +1,14 @@
 // Serves the static export in out/ the way a static host does: folders resolve to
-// index.html, missing paths get 404.html with status 404. For local checks and tests only.
+// index.html, missing paths get 404.html with status 404. Follows the redirects and rewrites in
+// vercel.json (exact addresses only). For local checks and tests only.
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
 const root = path.resolve('out');
 const port = Number(process.env.PORT ?? 4174);
+const { redirects, rewrites } = JSON.parse(await readFile('vercel.json', 'utf8'));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -37,9 +39,22 @@ async function resolve(urlPath) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+  const redirect = redirects.find(({ source }) => source === pathname);
+  if (redirect) {
+    res.writeHead(redirect.permanent ? 308 : 307, { Location: redirect.destination }).end();
+    return;
+  }
   const found = await resolve(pathname);
   if (found && typeof found === 'object') {
     res.writeHead(308, { Location: found.redirect }).end();
+    return;
+  }
+  const rewrite = rewrites.find(({ source }) => source === pathname);
+  if (!found && rewrite) {
+    const upstream = await fetch(rewrite.destination).catch(() => undefined);
+    const type = upstream?.headers.get('content-type') ?? 'text/plain';
+    res.writeHead(upstream?.status ?? 502, { 'Content-Type': type });
+    res.end(upstream && Buffer.from(await upstream.arrayBuffer()));
     return;
   }
   const file = found ?? path.join(root, '404.html');

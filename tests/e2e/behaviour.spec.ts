@@ -1,5 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { inProgress } from '../../src/content/in-progress';
+import { routes } from './routes';
 
 test.describe('theme', () => {
   test.use({ colorScheme: 'dark' });
@@ -228,8 +229,10 @@ test.describe('reduced motion', () => {
 
 test('placeholders are visibly labelled in preview builds', async ({ page }) => {
   test.skip(process.env.SITE_ENV === 'production', 'production builds contain no placeholders');
-  await page.goto('/');
-  const marks = page.locator('[data-placeholder]');
-  expect(await marks.count()).toBeGreaterThan(0);
-  for (const text of await marks.allTextContents()) expect(text).toMatch(/^Placeholder/);
+  // There may be none at the moment. The label itself is covered by a unit test.
+  for (const route of routes) {
+    await page.goto(route);
+    const texts = await page.locator('[data-placeholder]').allTextContents();
+    for (const text of texts) expect(text, route).toMatch(/^Placeholder/);
+  }
 });

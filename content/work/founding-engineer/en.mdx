@@ -1,11 +1,11 @@
 ---
-title: "Founding engineer at a Station\u00A0F startup, from zero to acquisition"
+title: "Founding engineer at a Station\u00A0F startup, before and after its acquisition"
 slug: 'founding-engineer'
-status: 'placeholder'
+status: 'published'
 order: 2
 summary: 'Emersio built forecasting software for accountants and business leaders and was acquired by MyUnisoft in 2024. As founding engineer I worked on the accounting data import, the KPI dashboards and usage-based billing, and led the AWS migration.'
-client: 'Emersio (now MyUnisoft Predict)'
-setup: 'Emersio, on site at Station F, Paris'
+client: 'Emersio (now MyU Pilotage Financier)'
+setup: "Emersio, on site at Station\u00A0F, Paris"
 role: 'Founding engineer'
 period: '08/2023 to 10/2024'
 sector: 'Accounting and finance software'
@@ -23,48 +23,100 @@ stack:
     'Stripe',
   ]
 outcomes:
-  - { placeholder: 'outcome with a number' }
-  - { placeholder: 'outcome, before and after' }
-confidentialityReviewed: false
+  - 'As of 12/2026, part of the software of MyUnisoft, which serves 1,300 accounting firms'
+  - '10 months from joining to the announced acquisition (08/2023 to 06/2024)'
+  - 'Self-provisioning AWS infrastructure that scales with load and replaces failed servers'
+confidentialityReviewed: true
 ---
 
-{/* Placeholder until Step 6. Structure from BRIEF.md section 8: 800 to 1,200 words. */}
+<div className="mb-8 text-small text-ink-2">
+
+Due to confidentiality, I explain the technical side only loosely and in general terms.
+
+</div>
 
 <Tldr label="TL;DR">
-  <PlaceholderText label="context, what I built, outcome" words={45} />
+
+From 08/2023 to 10/2024 I was the founding engineer at Emersio, a startup that built forecasting software for accountants and business leaders. I moved the product to AWS, automated the releases and rebuilt the front end. About ten months after I joined, MyUnisoft announced the acquisition (06.06.2024). They make accounting software in France and serve 1,300 accounting firms. I stayed on while we connected the two products, and as of 12/2026 ours is still part of theirs.
+
 </Tldr>
 
 ## Context and constraints
 
-<PlaceholderText label="context and constraints" words={150} />
+Emersio's web app read a company's accounting data and forecast its finances. When I joined in 08/2023, there was a small team and a first version of the product. In a team that small, one conversation with an accountant or a possible partner could change what we built next.
+
+In 09/2023 Emersio was one of 21 startups picked for Cegid Data Lab ([press release, in French](https://www.cegid.com/fr/presse/cegid-lance-la-troisieme-saison-du-cegid-data-lab/)), a nine-month program with more than 70 mentors. It ran at Station&nbsp;F in Paris, the largest startup campus in the world, and I worked there on site. Through the mentors, tech events and workshops I got the chance to connect with talented people. When the program ended, the startup was endorsed to stay, and we were still there after the acquisition.
+
+<Photo
+  name="station-f"
+  alt="Main hall of Station F from an upper floor: concrete roof beams, white meeting room containers and rows of desks"
+  caption="Station F, Paris, 07/2024"
+/>
 
 ## My role
 
-<PlaceholderText label="what was mine and what was the team's" words={110} />
+As founding engineer I worked on everything between an idea and the running product: front end, back end, architecture, cloud, releases and documentation. The founders usually came with an idea in plain words. I asked what the user needed, said what was realistic, and often pushed back or cut the idea down to the part that mattered.
+
+The AWS setup, the release pipelines and the front end of version 2 are my work. I built most of that front end. In version 1 I contributed to every part, including the data import, billing and the forecasts.
+
+It was a small team, and much was shared work: the version 2 back end, the AI features and the forecasts.
+
+## Mapping the accounts
+
+The input was the difficult part. Every company keeps its own accounts, and if one of them sits in the wrong category, the tables and the forecast are wrong too.
+
+Luckily, the first digits of a French account number tell you what the account is for: 707, for example, is sales of goods. The import sorts most accounts by these first digits. The accountant sorts the rest by hand on the mapping screen.
+
+The rules are the team's work, the mapping screen is mine (08/2024 to 09/2024). A good part of its code just says no: it prevents changes that would break the totals.
 
 ## Key decisions
 
-<PlaceholderText label="2 to 3 decisions: options, choice, why, trade-off" words={330} />
+### Designed for scaling from the start (12/2023)
+
+The alternatives were one fixed server, a hosting platform or a managed container service. I went with an Auto Scaling group on AWS and a load balancer in front of it. The group adds servers under load and replaces the ones that fail. New servers set themselves up automatically.
+
+The price is more parts to maintain. It also wasn't built for massive traffic: software like this has neither the user numbers nor the usage for that.
+
+### Rewriting the front end (05/2024)
+
+We could have restyled the old app screen by screen. I started a new Angular project instead after thorough discussion about new patterns to adopt. I mainly use React, but the product happened to be in Angular when I joined. In the first week I moved over the screens that worked, then I rebuilt the tables, charts and dashboard. In the forecast table, accountants can overwrite a value and all totals update right away.
+
+The downside was the wait. Users got nothing new until the whole version was ready: I started in 05/2024, and it was live by 09/2024.
+
+### One app for two kinds of customers (06/2024)
+
+After the acquisition, the same app had to work for MyUnisoft's customers and for everyone else. Several screens have to handle both cases, but there is only one product to release.
+
+Another developer and I built this part together.
 
 ## Architecture
 
-<DiagramPlaceholder label="architecture diagram, an accessible SVG with generic labels" />
+<ForecastDiagram />
 
-<PlaceholderText label="what the diagram shows" words={60} />
+A forecast takes too long for a web request, so long calculations run in the background and the app stays responsive. Work that gets interrupted is picked up again.
+
+The servers hold no data of their own, so they can come and go. Releases are automated, and we tested most changes in a separate environment before they went to production.
 
 ## Results
 
-<PlaceholderText label="numbers, or concrete before and after" words={120} />
+- MyUnisoft announced the acquisition on 06.06.2024 ([announcement on LinkedIn, in French](https://www.linkedin.com/posts/myunisoft_myunisoft-x-emersio-activity-7204426956216438784-HPpd)). That was the whole team's work. MyUnisoft's software managed 136,000 company files at the end of 01/2024, and as of 12/2026 the company serves 1,300 accounting firms ([MyUnisoft's figures, in French](https://myu.fr/qui-sommes-nous/)).
+- After the acquisition the product was called MyUnisoft Predict. It was later renamed again: as of 12/2026 its public name is MyU Pilotage Financier ([product page, in French](https://myu.fr/cabinet-comptable/logiciels/myu-pilotage-financier/)), and its standard version is included in MyUnisoft's accounting software. The account mapping, KPI cards and charts on that page are features I built the screens for in 2024.
+- One upload gives you an income statement, a balance sheet, a cash flow table and a set of standard indicators. An accounting firm in Paris writes that the product lets it give its clients predictive analyses within a few minutes ([article from 2025, in French](https://www.houdart-ac.fr/nos-articles/digital/ia-comptabilite-predicitive/)).
+- In my last two months I pushed more than one front-end update a day. The subscription pages were live before the accountants' congress for which MyUnisoft had announced the launch.
+- We optimized performance on three levels: data loads in parallel, some areas are lazy-loaded, and heavy calculations run in the background.
 
 <Outcomes>
-  <Placeholder label="outcome with a number" />
-  <Placeholder label="outcome, before and after" />
+  <p>As of 12/2026, part of the software of MyUnisoft, which serves 1,300 accounting firms</p>
+  <p>10 months from joining to the announced acquisition (08/2023 to 06/2024)</p>
+  <p>Self-provisioning AWS infrastructure that scales with load and replaces failed servers</p>
 </Outcomes>
 
 ## What I would do differently
 
-<PlaceholderText label="what I would do differently" words={100} />
+- I'd start with a managed database. A small team has better things to do than run one.
+- I'd version every release from day one, with a semantic version number, a changelog and one image per version that moves through all environments. That makes it easy to go back to an older version.
+- I'd write automated tests for the calculations first, because every table, chart and forecast depends on them.
 
 ## Stack
 
-<PlaceholderText label="stack, with what each part was for" words={40} />
+Angular and TypeScript, Python with Django REST Framework, PostgreSQL, Redis and Celery, Docker, AWS and Stripe.

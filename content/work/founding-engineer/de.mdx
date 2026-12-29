@@ -1,10 +1,10 @@
 ---
-title: "Founding Engineer bei einem Startup in der Station\u00A0F, von null bis zur Übernahme"
+title: "Founding Engineer bei einem Startup in der Station\u00A0F, vor und nach der Übernahme"
 slug: 'founding-engineer'
-status: 'placeholder'
+status: 'published'
 order: 2
 summary: 'Emersio entwickelte Prognosesoftware für Buchhaltung und Geschäftsführung und wurde 2024 von MyUnisoft übernommen. Als Founding Engineer arbeitete ich am Import der Buchhaltungsdaten, an den KPI-Dashboards und an der nutzungsbasierten Abrechnung und leitete die AWS-Migration.'
-client: 'Emersio (heute MyUnisoft Predict)'
+client: 'Emersio (heute MyU Pilotage Financier)'
 setup: 'Emersio, vor Ort in der Station F, Paris'
 role: 'Founding Engineer'
 period: '08/2023 bis 10/2024'
@@ -23,54 +23,100 @@ stack:
     'Stripe',
   ]
 outcomes:
-  - { placeholder: 'Ergebnis mit Zahl' }
-  - { placeholder: 'Ergebnis, vorher und nachher' }
-confidentialityReviewed: false
+  - 'Stand 12/2026 Teil der Software von MyUnisoft (1.300 Buchhaltungskanzleien als Kunden)'
+  - '10 Monate vom Einstieg bis zur Bekanntgabe der Übernahme (08/2023 bis 06/2024)'
+  - 'AWS-Infrastruktur, die sich selbst einrichtet, mit der Last skaliert und Ausfälle auffängt'
+confidentialityReviewed: true
 ---
 
-{/* TODO(tarek): proofread. The German text is an unreviewed draft. */}
+<div className="mb-8 text-small text-ink-2">
 
-{/* Placeholder until Step 6. Structure from BRIEF.md section 8: 800 to 1,200 words. */}
+Aus Gründen der Vertraulichkeit beschreibe ich die Technik nur grob und allgemein.
+
+</div>
 
 <Tldr label="Kurzfassung">
-  <PlaceholderText lang="de" label="Kontext, Umsetzung, Ergebnis" words={45} />
+
+Von 08/2023 bis 10/2024 war ich Founding Engineer bei Emersio, einem Startup, das Prognosesoftware für Buchhaltung und Geschäftsführung entwickelte. Ich habe das Produkt auf AWS migriert, die Releases automatisiert und das Frontend neu gebaut. Rund zehn Monate nach meinem Einstieg gab MyUnisoft die Übernahme bekannt (06.06.2024). Das Unternehmen entwickelt Buchhaltungssoftware in Frankreich und hat 1.300 Buchhaltungskanzleien als Kunden. Ich blieb, während wir die beiden Produkte verbanden, und Stand 12/2026 ist unseres noch immer Teil der Software von MyUnisoft.
+
 </Tldr>
 
 ## Kontext und Rahmenbedingungen
 
-<PlaceholderText lang="de" label="Kontext und Rahmenbedingungen" words={150} />
+Die Web-App von Emersio las die Buchhaltungsdaten eines Unternehmens ein und prognostizierte seine Finanzen. Als ich 08/2023 dazukam, gab es ein kleines Team und eine erste Version des Produkts. In einem so kleinen Team konnte ein einziges Gespräch mit einem Buchhalter oder einem möglichen Partner ändern, was wir als Nächstes bauten.
+
+Emersio wurde 09/2023 als eines von 21 Startups für das Cegid Data Lab ausgewählt ([Pressemitteilung, auf Französisch](https://www.cegid.com/fr/presse/cegid-lance-la-troisieme-saison-du-cegid-data-lab/)), ein neunmonatiges Programm mit mehr als 70 Mentoren. Es fand in der Station&nbsp;F in Paris statt, dem größten Startup-Campus der Welt, und ich arbeitete dort vor Ort. Durch die Mentoren, Tech-Events und Workshops konnte ich mich mit talentierten Leuten vernetzen. Als das Programm endete, wurde das Startup für den Verbleib empfohlen, und auch nach der Übernahme waren wir noch dort.
+
+<Photo
+  name="station-f"
+  alt="Haupthalle der Station F von einem oberen Stockwerk aus: Dachträger aus Beton, weiße Besprechungscontainer und Reihen von Schreibtischen"
+  caption="Station F, Paris, 07/2024"
+/>
 
 ## Meine Rolle
 
-<PlaceholderText lang="de" label="was meine Aufgabe war und was die des Teams" words={110} />
+Als Founding Engineer arbeitete ich an allem zwischen einer Idee und dem laufenden Produkt: Frontend, Backend, Architektur, Cloud, Releases und Dokumentation. Das Gründungsteam kam meist mit einer Idee in einfachen Worten. Ich fragte, was die Nutzer brauchen, sagte, was realistisch ist, und widersprach oft oder kürzte die Idee auf den Teil, auf den es ankam.
+
+Das AWS-Setup, die Release-Pipelines und das Frontend von Version 2 sind meine Arbeit. Den größten Teil dieses Frontends habe ich gebaut. In Version 1 habe ich zu allen Teilen beigetragen, auch zum Datenimport, zur Abrechnung und zu den Prognosen.
+
+Wir waren ein kleines Team, und vieles war gemeinsame Arbeit: das Backend von Version 2, die KI-Funktionen und die Prognosen.
+
+## Die Zuordnung der Konten
+
+Das Schwierige waren die Eingangsdaten. Jedes Unternehmen führt seine eigenen Konten, und wenn eines davon in der falschen Kategorie liegt, stimmen auch die Tabellen und die Prognose nicht.
+
+Zum Glück verraten die ersten Ziffern einer französischen Kontonummer, wofür das Konto da ist: 707 steht zum Beispiel für Warenverkäufe. Der Import sortiert die meisten Konten nach diesen ersten Ziffern. Den Rest ordnet der Buchhalter in der Zuordnungsansicht von Hand zu.
+
+Die Regeln sind Teamarbeit, die Zuordnungsansicht ist von mir (08/2024 bis 09/2024). Ein guter Teil ihres Codes sagt einfach Nein: Er verhindert Änderungen, durch die die Summen nicht mehr stimmen würden.
 
 ## Wichtige Entscheidungen
 
-<PlaceholderText
-  lang="de"
-  label="2 bis 3 Entscheidungen: Optionen, Wahl, Begründung, Abwägung"
-  words={330}
-/>
+### Von Anfang an auf Skalierung ausgelegt (12/2023)
+
+Die Alternativen waren ein fester Server, eine Hosting-Plattform oder ein verwalteter Container-Dienst. Ich habe mich für eine Auto-Scaling-Gruppe auf AWS mit einem Load Balancer davor entschieden. Die Gruppe startet unter Last weitere Server und ersetzt ausgefallene. Neue Server richten sich automatisch selbst ein.
+
+Der Preis dafür sind mehr Teile, die gewartet werden müssen. Für massiven Traffic wurde das Setup auch nicht gebaut: Software wie diese hat dafür weder die Nutzerzahlen noch die Nutzung.
+
+### Das Frontend neu schreiben (05/2024)
+
+Wir hätten die alte App Ansicht für Ansicht umgestalten können. Nachdem wir gründlich diskutiert hatten, welche neuen Patterns wir übernehmen, habe ich stattdessen ein neues Angular-Projekt begonnen. Ich arbeite hauptsächlich mit React, aber das Produkt war nun einmal in Angular geschrieben, als ich dazukam. In der ersten Woche habe ich die Ansichten übernommen, die funktionierten, danach habe ich die Tabellen, die Diagramme und das Dashboard neu gebaut. In der Prognosetabelle können Buchhalter einen Wert überschreiben, und alle Summen aktualisieren sich sofort.
+
+Der Nachteil war die Wartezeit. Die Nutzer bekamen nichts Neues, bis die ganze Version fertig war: Angefangen habe ich 05/2024, und 09/2024 war sie live.
+
+### Eine App für zwei Arten von Kunden (06/2024)
+
+Nach der Übernahme musste dieselbe App für die Kunden von MyUnisoft und für alle anderen funktionieren. Mehrere Ansichten müssen mit beiden Fällen umgehen, dafür gibt es nur ein Produkt zu veröffentlichen.
+
+Diesen Teil haben ein anderer Entwickler und ich gemeinsam gebaut.
 
 ## Architektur
 
-<DiagramPlaceholder label="Architekturdiagramm als barrierefreies SVG mit generischen Bezeichnungen" />
+<ForecastDiagram />
 
-<PlaceholderText lang="de" label="was das Diagramm zeigt" words={60} />
+Eine Prognose dauert zu lange für eine Webanfrage. Deshalb laufen lange Berechnungen im Hintergrund, und die App reagiert weiter schnell. Unterbrochene Arbeit wird wieder aufgenommen.
+
+Die Server speichern selbst keine Daten, sie können also kommen und gehen. Releases sind automatisiert, und die meisten Änderungen haben wir in einer eigenen Umgebung getestet, bevor sie in Produktion gingen.
 
 ## Ergebnisse
 
-<PlaceholderText lang="de" label="Zahlen oder konkretes Vorher und Nachher" words={120} />
+- MyUnisoft gab die Übernahme am 06.06.2024 bekannt ([Ankündigung auf LinkedIn, auf Französisch](https://www.linkedin.com/posts/myunisoft_myunisoft-x-emersio-activity-7204426956216438784-HPpd)). Das war die Arbeit des ganzen Teams. Ende 01/2024 verwaltete die Software von MyUnisoft 136.000 Unternehmensakten, und Stand 12/2026 hat das Unternehmen 1.300 Buchhaltungskanzleien als Kunden ([Zahlen von MyUnisoft, auf Französisch](https://myu.fr/qui-sommes-nous/)).
+- Nach der Übernahme hieß das Produkt MyUnisoft Predict. Später wurde es noch einmal umbenannt: Stand 12/2026 heißt es öffentlich MyU Pilotage Financier ([Produktseite, auf Französisch](https://myu.fr/cabinet-comptable/logiciels/myu-pilotage-financier/)), und die Standardversion ist in der Buchhaltungssoftware von MyUnisoft enthalten. Die Kontenzuordnung, die KPI-Karten und die Diagramme auf dieser Seite sind Funktionen, für die ich 2024 die Ansichten gebaut habe.
+- Ein Upload liefert eine Gewinn- und Verlustrechnung, eine Bilanz, eine Cashflow-Tabelle und eine Reihe von Standardkennzahlen. Eine Buchhaltungskanzlei in Paris schreibt, dass sie ihren Kunden mit dem Produkt innerhalb weniger Minuten prädiktive Analysen geben kann ([Artikel von 2025, auf Französisch](https://www.houdart-ac.fr/nos-articles/digital/ia-comptabilite-predicitive/)).
+- In meinen letzten zwei Monaten habe ich mehr als ein Frontend-Update pro Tag gepusht. Die Abo-Seiten waren vor dem Buchhaltungskongress live, für den MyUnisoft den Launch angekündigt hatte.
+- Die Performance haben wir auf drei Ebenen optimiert: Daten werden parallel geladen, einige Bereiche erst bei Bedarf (Lazy Loading), und aufwendige Berechnungen laufen im Hintergrund.
 
 <Outcomes>
-  <Placeholder label="Ergebnis mit Zahl" />
-  <Placeholder label="Ergebnis, vorher und nachher" />
+  <p>Stand 12/2026 Teil der Software von MyUnisoft (1.300 Buchhaltungskanzleien als Kunden)</p>
+  <p>10 Monate vom Einstieg bis zur Bekanntgabe der Übernahme (08/2023 bis 06/2024)</p>
+  <p>AWS-Infrastruktur, die sich selbst einrichtet, mit der Last skaliert und Ausfälle auffängt</p>
 </Outcomes>
 
 ## Was ich heute anders machen würde
 
-<PlaceholderText lang="de" label="was ich anders machen würde" words={100} />
+- Ich würde mit einer verwalteten Datenbank anfangen. Ein kleines Team hat Besseres zu tun, als eine zu betreiben.
+- Ich würde jedes Release vom ersten Tag an versionieren, mit einer semantischen Versionsnummer, einem Changelog und einem Image pro Version, das alle Umgebungen durchläuft. So kommt man leicht zu einer älteren Version zurück.
+- Ich würde zuerst automatisierte Tests für die Berechnungen schreiben, weil jede Tabelle, jedes Diagramm und jede Prognose von ihnen abhängt.
 
 ## Technologien
 
-<PlaceholderText lang="de" label="Technologien und wofür sie eingesetzt wurden" words={40} />
+Angular und TypeScript, Python mit Django REST Framework, PostgreSQL, Redis und Celery, Docker, AWS und Stripe.

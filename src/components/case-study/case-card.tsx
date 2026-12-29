@@ -17,7 +17,7 @@ export function CaseCard({ study, locale }: { study: CaseStudy; locale: Locale }
   return (
     <article className="group relative col-span-full grid grid-cols-subgrid gap-y-5 border-b border-rule pt-7 pb-11 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-[6px] has-[a:focus-visible]:outline-signal">
       <dl className="col-span-full grid content-start gap-1 text-small text-ink-2 lg:col-[1/4]">
-        {fm.status !== 'published' && (
+        {fm.status === 'placeholder' && (
           <div>
             <dt className="sr-only">Status</dt>
             <dd>

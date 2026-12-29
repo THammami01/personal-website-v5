@@ -3,7 +3,7 @@
  * again. `work` applies to production builds only: they have no case study pages (next.config.ts),
  * while development and preview builds show the case studies with their placeholders.
  */
-export const inProgress: ReadonlySet<'work' | 'howIWork'> = new Set(['work', 'howIWork']);
+export const inProgress: ReadonlySet<'work' | 'howIWork'> = new Set(['howIWork']);
 
 /**
  * Rows of Selected work that are hidden for now, in every build: case studies by their slug, and

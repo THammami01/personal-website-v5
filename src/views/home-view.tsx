@@ -11,9 +11,10 @@ import { JsonLd, personJsonLd } from '@/components/json-ld';
 import { inProgress } from '@/content/in-progress';
 import type { Locale } from '@/i18n/locales';
 import { getCaseStudies } from '@/lib/case-studies';
+import { isProduction } from '@/lib/env';
 
 export async function HomeView({ locale }: { locale: Locale }) {
-  const studies = inProgress.has('work') ? [] : await getCaseStudies(locale);
+  const studies = isProduction && inProgress.has('work') ? [] : await getCaseStudies(locale);
   const linked = new Set(studies.map((study) => study.frontmatter.slug));
   return (
     <PageShell locale={locale} route={{ page: 'home' }}>

@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
+import { hiddenWork } from '@/content/in-progress';
 import type { Locale } from '@/i18n/locales';
 import { isProduction } from './env';
 
@@ -105,7 +106,9 @@ async function loadAll(locale: Locale): Promise<CaseStudy[]> {
 
 /** Case studies that may appear on pages of this build, in display order. */
 export async function getCaseStudies(locale: Locale): Promise<CaseStudy[]> {
-  return (await loadAll(locale)).filter((study) => isVisible(study.frontmatter));
+  return (await loadAll(locale)).filter(
+    ({ frontmatter }) => !hiddenWork.has(frontmatter.slug) && isVisible(frontmatter),
+  );
 }
 
 export async function getCaseStudy(locale: Locale, slug: string): Promise<CaseStudy | undefined> {

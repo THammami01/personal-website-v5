@@ -5,6 +5,7 @@ import { Fact } from '@/components/placeholder';
 import { SectionHeading } from '@/components/section-heading';
 import { Trace } from '@/components/trace';
 import { home } from '@/content/home';
+import { hiddenWork } from '@/content/in-progress';
 import type { Locale } from '@/i18n/locales';
 import { ui } from '@/i18n/ui';
 import type { CaseStudy } from '@/lib/case-studies';
@@ -27,7 +28,7 @@ export function SelectedWork({
           {studies.map((study) => (
             <CaseCard key={study.frontmatter.slug} study={study} locale={locale} />
           ))}
-          <SideProjects locale={locale} />
+          {!hiddenWork.has('side-projects') && <SideProjects locale={locale} />}
         </>
       )}
     </section>

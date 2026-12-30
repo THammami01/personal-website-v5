@@ -334,7 +334,7 @@ export const home: Localized<HomeContent> = {
             text: 'I approve the plan before an agent writes code, then iterate until the goal is reached.',
           },
           {
-            name: 'Automate',
+            name: 'Build',
             text: 'I automate most of the work and edit by hand where it makes sense.',
           },
           {
@@ -550,7 +550,7 @@ export const home: Localized<HomeContent> = {
             text: 'Ich gebe den Plan frei, bevor ein Agent Code schreibt, und verbessere dann weiter, bis das Ziel erreicht ist.',
           },
           {
-            name: 'Automatisieren',
+            name: 'Umsetzen',
             text: 'Ich automatisiere den Großteil der Arbeit und ändere von Hand, wo es sinnvoll ist.',
           },
           {

@@ -10,7 +10,7 @@ interface PageMetadataInput {
   description: string;
 }
 
-/** Title, description, canonical URL and hreflang alternates for a page. */
+/** Title, description, canonical URL, hreflang alternates and web app manifest for a page. */
 export function pageMetadata({ locale, route, title, description }: PageMetadataInput): Metadata {
   const canonical = pathOf(locale, route);
   // Case studies have their own card; every other page uses the home card of its language.
@@ -20,6 +20,12 @@ export function pageMetadata({ locale, route, title, description }: PageMetadata
     metadataBase: new URL(site.url),
     title,
     description,
+    manifest: `${pathOf(locale, { page: 'home' })}manifest.webmanifest`,
+    // Setting one icon here makes Next.js skip app/icon.png, so both are named.
+    icons: {
+      icon: { url: '/icon.png', sizes: '192x192', type: 'image/png' },
+      apple: '/icons/apple-180.png',
+    },
     alternates: {
       canonical,
       languages: {

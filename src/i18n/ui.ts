@@ -16,6 +16,7 @@ export interface Ui {
     work: string;
     howIWork: string;
     experience: string;
+    volunteering: string;
     testimonials: string;
     credentials: string;
     contact: string;
@@ -71,6 +72,7 @@ export const ui: Localized<Ui> = {
       work: 'Selected work',
       howIWork: 'How I work',
       experience: 'Experience',
+      volunteering: 'Volunteering',
       testimonials: 'Testimonials',
       credentials: 'Education and credentials',
       contact: 'Contact',
@@ -153,6 +155,7 @@ export const ui: Localized<Ui> = {
       work: 'Ausgewählte Projekte',
       howIWork: 'Wie ich arbeite',
       experience: 'Werdegang',
+      volunteering: 'Ehrenamt',
       testimonials: 'Referenzen',
       credentials: 'Studium und Zertifikate',
       contact: 'Kontakt',

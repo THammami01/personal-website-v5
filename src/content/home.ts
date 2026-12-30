@@ -46,6 +46,15 @@ export interface ExperienceEntry {
   clients?: readonly Client[];
 }
 
+/** One line of the CV's volunteering section. */
+export interface VolunteeringEntry {
+  period: string;
+  place: string;
+  org: string;
+  role: string;
+  what: string;
+}
+
 export interface Degree {
   name: string;
   school: string;
@@ -125,6 +134,7 @@ export interface HomeContent {
   sideProjects: SideProjects;
   howIWork: WayOfWorking;
   experience: readonly ExperienceEntry[];
+  volunteering: readonly VolunteeringEntry[];
   testimonials: readonly Testimonial[];
   degree: Degree;
   certificates: readonly Certificate[];
@@ -454,6 +464,22 @@ export const home: Localized<HomeContent> = {
         stack: stack.hortensia,
       },
     ],
+    volunteering: [
+      {
+        period: '2023 to 2024',
+        place: 'Remote, Switzerland',
+        org: 'Open Source Economy',
+        role: 'Open Source Contributor',
+        what: 'Built developer tools (chatbots, server automation), reported bugs, helped newcomers.',
+      },
+      {
+        period: '05/2023 to 06/2023',
+        place: 'Remote, Nigeria',
+        org: 'DevNet (formerly MyTechDev)',
+        role: 'MongoDB Technical Instructor',
+        what: 'Non-profit partner of MongoDB. Prepared students in West Africa for the DBA and developer certifications: training, Q&A, code examples in Python, Java and Node.js.',
+      },
+    ],
     testimonials,
     degree: {
       name: "Master's degree in Open Source Software Engineering",
@@ -652,6 +678,22 @@ export const home: Localized<HomeContent> = {
         role: 'Softwareentwickler',
         what: 'Tools für Rechnungen, Projektplanung und Dokumentenanalyse (Desktop-App, die medizinische Daten als Graph zeigt), Serveradministration, Betreuung von Praktikanten.',
         stack: stack.hortensia,
+      },
+    ],
+    volunteering: [
+      {
+        period: '2023 bis 2024',
+        place: 'Remote, Schweiz',
+        org: 'Open Source Economy',
+        role: 'Open Source Contributor',
+        what: 'Entwicklertools (Chatbots, Serverautomatisierung), Fehlerberichte, Hilfe für Einsteiger.',
+      },
+      {
+        period: '05/2023 bis 06/2023',
+        place: 'Remote, Nigeria',
+        org: 'DevNet (früher MyTechDev)',
+        role: 'MongoDB Technical Instructor',
+        what: 'Gemeinnütziger Partner von MongoDB. Lernende in Westafrika auf die Zertifizierungen (DBA, Developer) vorbereitet: Training, Q&A, Codebeispiele (Python, Java, Node.js).',
       },
     ],
     testimonials,

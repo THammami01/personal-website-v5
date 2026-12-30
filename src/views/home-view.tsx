@@ -5,6 +5,7 @@ import { Hero } from '@/components/home/hero';
 import { HowIWork } from '@/components/home/how-i-work';
 import { SelectedWork } from '@/components/home/selected-work';
 import { Testimonials } from '@/components/home/testimonials';
+import { Volunteering } from '@/components/home/volunteering';
 import { WorkedWith } from '@/components/home/worked-with';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd, personJsonLd } from '@/components/json-ld';
@@ -24,6 +25,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
       <SelectedWork locale={locale} studies={studies} />
       <HowIWork locale={locale} />
       <Experience locale={locale} linkedCaseStudies={linked} />
+      <Volunteering locale={locale} />
       <Credentials locale={locale} />
       <Testimonials locale={locale} />
       <Contact locale={locale} />

@@ -3,6 +3,7 @@ import { SectionHeading } from '@/components/section-heading';
 import { home } from '@/content/home';
 import { pathOf, type Locale } from '@/i18n/locales';
 import { ui } from '@/i18n/ui';
+import { TimelineEntry } from './timeline-entry';
 
 /** The jobs of the CV as a table on the page grid: dates and place, then the work, then the role. */
 export function Experience({
@@ -18,28 +19,24 @@ export function Experience({
       <SectionHeading id="experience-h">{t.sections.experience}</SectionHeading>
       <ol className="col-span-full grid grid-cols-subgrid">
         {home[locale].experience.map((entry, i) => (
-          <li
+          <TimelineEntry
             key={i}
-            className="col-span-full grid grid-cols-subgrid gap-y-2 border-b border-rule pt-4.5 pb-5.5 lg:items-baseline"
-          >
-            <div className="col-span-full lg:col-[1/4] lg:row-span-2">
-              <p>{entry.period}</p>
-              {entry.place && <p className="text-small text-ink-2">{entry.place}</p>}
-            </div>
-            <h3 className="col-span-full text-lead font-semibold tracking-[-0.012em] lg:col-[4/9]">
-              {entry.org}
-            </h3>
-            <div className="col-span-full grid content-start justify-items-start gap-1 lg:col-[9/13]">
-              <p>{entry.role}</p>
-              {entry.caseStudy && linkedCaseStudies.has(entry.caseStudy) && (
+            period={entry.period}
+            place={entry.place}
+            org={entry.org}
+            role={entry.role}
+            action={
+              entry.caseStudy &&
+              linkedCaseStudies.has(entry.caseStudy) && (
                 <Link
                   href={pathOf(locale, { page: 'work', slug: entry.caseStudy })}
                   className="mt-1 font-semibold decoration-ink"
                 >
                   {t.experience.caseStudy}
                 </Link>
-              )}
-            </div>
+              )
+            }
+          >
             {entry.what && (
               <div className="col-span-full max-w-[76ch] lg:col-[4/13]">
                 <p>{entry.what}</p>
@@ -76,7 +73,7 @@ export function Experience({
                 ))}
               </ul>
             )}
-          </li>
+          </TimelineEntry>
         ))}
       </ol>
     </section>

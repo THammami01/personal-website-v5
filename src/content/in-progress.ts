@@ -1,9 +1,10 @@
 /**
- * Sections of the home page that show "In progress" for now. Remove a name to show its content
- * again. `work` applies to production builds only: they have no case study pages (next.config.ts),
- * while development and preview builds show the case studies with their placeholders.
+ * Sections of the home page that show "In progress" for now. Add a name to hide its content, remove
+ * it to show it again. `work` applies to production builds only: they have no case study pages
+ * (next.config.ts), while development and preview builds show the case studies with their
+ * placeholders.
  */
-export const inProgress: ReadonlySet<'work' | 'howIWork'> = new Set(['howIWork']);
+export const inProgress: ReadonlySet<'work'> = new Set();
 
 /**
  * Rows of Selected work that are hidden for now, in every build: case studies by their slug, and

@@ -93,6 +93,25 @@ export interface SideProjects {
   sold: Fact;
 }
 
+interface WorkPart {
+  name: string;
+  text: string;
+}
+
+type FourParts = readonly [WorkPart, WorkPart, WorkPart, WorkPart];
+
+/** A rule from racing, drawn as a graph, the four steps along it, and how AI agents fit in. */
+export interface WayOfWorking {
+  rule: string;
+  why: string;
+  /** Labels in the graph: the axis, the grey line and the dotted line. */
+  graph: { speed: string; late: string; ai: string };
+  /** One step at each point of the graph. */
+  steps: FourParts;
+  /** One part below each step. */
+  ai: { title: string; parts: FourParts };
+}
+
 export interface HomeContent {
   hero: {
     first: string;
@@ -104,7 +123,7 @@ export interface HomeContent {
   };
   workedWith: readonly Collaboration[];
   sideProjects: SideProjects;
-  howIWork: readonly string[];
+  howIWork: WayOfWorking;
   experience: readonly ExperienceEntry[];
   testimonials: readonly Testimonial[];
   degree: Degree;
@@ -271,11 +290,50 @@ export const home: Localized<HomeContent> = {
       what: "I build tools for problems that keep coming up in software I use often. I'm learning German, so one of them shows YouTube captions in several languages at once.",
       sold: { placeholder: 'one sentence on the software I sold' },
     },
-    howIWork: [
-      'I document as I build: onboarding guides, migration notes, incident write-ups.',
-      'I take test reliability seriously: at Toyota Racing I stabilized the end-to-end test suite.',
-      'I own features end to end, from the Python model to the UI.',
-    ],
+    howIWork: {
+      rule: 'Brake early, accelerate early.',
+      why: "In racing, that makes you faster on the straight. In software, changes are cheapest before the code exists. That's where I take my time. After that I ship often.",
+      graph: { speed: 'Speed', late: 'Brake late', ai: 'With AI' },
+      steps: [
+        {
+          name: 'Scope',
+          text: 'What does the user need, and what can we leave out?',
+        },
+        {
+          name: 'Decide',
+          text: 'I settle the trade-offs before I write code.',
+        },
+        {
+          name: 'Ship',
+          text: 'I take responsibility beyond my own code, up to the servers and the releases.',
+        },
+        {
+          name: 'Hand over',
+          text: 'No project should depend on me alone, so I document and mentor.',
+        },
+      ],
+      ai: {
+        title: 'AI agents make me faster. The responsibility stays with me.',
+        parts: [
+          {
+            name: 'Explain',
+            text: 'I give the agent the full context: the goal, the limits, and the standards in a preset configuration.',
+          },
+          {
+            name: 'Plan and iterate',
+            text: 'I approve the plan before an agent writes code, then iterate until the goal is reached.',
+          },
+          {
+            name: 'Automate',
+            text: 'I automate most of the work and edit by hand where it makes sense.',
+          },
+          {
+            name: 'Review',
+            text: "I check the result against the team's coding standards, so peers can review and accept it without hassle.",
+          },
+        ],
+      },
+    },
     experience: [
       {
         period: '01/2026 to present',
@@ -432,11 +490,50 @@ export const home: Localized<HomeContent> = {
       what: 'Ich entwickle Werkzeuge für Probleme, die mir in häufig genutzter Software immer wieder begegnen. Ich lerne Deutsch, deshalb zeigt eines davon YouTube-Untertitel in mehreren Sprachen gleichzeitig.',
       sold: { placeholder: 'ein Satz zur verkauften Software' },
     },
-    howIWork: [
-      'Ich dokumentiere während der Entwicklung: Onboarding-Leitfäden, Migrationsnotizen, Störungsberichte.',
-      'Ich nehme verlässliche Tests ernst: Bei Toyota Racing habe ich die End-to-End-Testsuite stabilisiert.',
-      'Ich verantworte Funktionen durchgängig, vom Python-Modell bis zur Oberfläche.',
-    ],
+    howIWork: {
+      rule: 'Früh bremsen, früh beschleunigen.',
+      why: 'Im Rennsport ist man so auf der Geraden schneller. Bei Software sind Änderungen am billigsten, bevor es Code gibt. Hier nehme ich mir Zeit, danach liefere ich oft aus.',
+      graph: { speed: 'Tempo', late: 'Spät bremsen', ai: 'Mit KI' },
+      steps: [
+        {
+          name: 'Klären',
+          text: 'Was brauchen die Nutzer, und was können wir weglassen?',
+        },
+        {
+          name: 'Entscheiden',
+          text: 'Ich wäge Vor- und Nachteile ab, bevor ich Code schreibe.',
+        },
+        {
+          name: 'Ausliefern',
+          text: 'Ich übernehme Verantwortung über meinen eigenen Code hinaus, bis zu Servern und Releases.',
+        },
+        {
+          name: 'Übergeben',
+          text: 'Kein Projekt sollte nur von mir abhängen, deshalb dokumentiere ich und gebe Wissen weiter.',
+        },
+      ],
+      ai: {
+        title: 'KI-Agenten machen mich schneller. Die Verantwortung bleibt bei mir.',
+        parts: [
+          {
+            name: 'Erklären',
+            text: 'Ich gebe dem Agenten den vollen Kontext: Ziel, Grenzen und die Standards in einer vorbereiteten Konfiguration.',
+          },
+          {
+            name: 'Planen und verbessern',
+            text: 'Ich gebe den Plan frei, bevor ein Agent Code schreibt, und verbessere dann weiter, bis das Ziel erreicht ist.',
+          },
+          {
+            name: 'Automatisieren',
+            text: 'Ich automatisiere den Großteil der Arbeit und ändere von Hand, wo es sinnvoll ist.',
+          },
+          {
+            name: 'Prüfen',
+            text: 'Ich prüfe das Ergebnis nach den Coding-Standards des Teams, damit Review und Abnahme reibungslos laufen.',
+          },
+        ],
+      },
+    },
     experience: [
       {
         period: 'seit 01/2026',

@@ -283,6 +283,15 @@
     clip-path: inset(-20% 0 -20% 0);
   }
 }
+/* A little wider than the box, for the marks at both ends. */
+@keyframes corner-draw {
+  from {
+    clip-path: inset(-20% 102% -20% -2%);
+  }
+  to {
+    clip-path: inset(-20% -2% -20% -2%);
+  }
+}
 @keyframes reading-progress {
   to {
     transform: scaleX(1);
@@ -301,6 +310,14 @@
     .reading-progress {
       animation: reading-progress linear both;
       animation-timeline: scroll(root block);
+    }
+  }
+  /* The corner is driven while it scrolls into view: slowly at first, then faster. */
+  @supports (animation-timeline: view()) {
+    .corner-draw {
+      animation: corner-draw ease-in both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 38%;
     }
   }
   ::view-transition-group(*) {
